@@ -170,7 +170,7 @@ OpenMaita アプリは **`package.json` の version** で管理します。音�
 ### 音声パックの配布形式
 
 - リポジトリ内のフォルダ名は **`bionmaita/`**（バージョン番号なし）
-- 配布バージョンは **`1.0.0` 固定**（`scripts/voice-pack-version.cjs`）
+- 配布バージョンは **`1.0.0` 固定**（`scripts/voice-pack-version.cts`）
 - CI が Release 用 ZIP を **`bionmaita-1.0.0.zip`** として公開（中身のルートフォルダ名は `bionmaita-1.0.0/`）
 - モデル重み（`.pth`）は Git LFS 管理
 
@@ -240,7 +240,7 @@ FFmpegは `ffmpeg-static` の実行ファイルを `app.asar.unpacked` に同梱
 
 「タイミングを合わせる」を押すと、合成したナレーションとモーションを同じ時間軸に表示します。モーションの長方形を右へドラッグすると遅れて開始し、左へドラッグすると途中から開始します。秒数入力・矢印キーでの調整、音声の試聴もできます。「適用」で書き出しに反映します。開始前は最初の姿勢を保持し、口パクはナレーションに追従します。
 
-テスト用の大胆な8秒モーションは `node scripts/generate-bold-motion.cjs` で `local-output/maita-bold.motion3.json` に生成できます。
+テスト用の大胆な8秒モーションは `node scripts/generate-bold-motion.cts` で `local-output/maita-bold.motion3.json` に生成できます。
 
 ### 文章・音声に合わせた自動演技
 
