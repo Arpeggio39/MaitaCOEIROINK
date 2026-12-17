@@ -41,9 +41,9 @@ jobs:
           lfs: true
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.15.1"
           cache: npm
 
       - name: Setup Git LFS
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/bump-version.cjs "${{ inputs.bump }}"
+          node scripts/bump-version.cts "${{ inputs.bump }}"
 
       - name: Resolve release version
         id: version
@@ -156,7 +156,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          artifact="$(node scripts/build-voice-pack.cjs)"
+          artifact="$(node scripts/build-voice-pack.cts)"
           ls -lh "$artifact"
 
       - name: Upload voice pack to GitHub Release

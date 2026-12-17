@@ -2,6 +2,11 @@
 **/.DS_Store
 node_modules/
 
+# tsc emit next to TypeScript sources
+src/**/*.js
+renderer/js/**/*.js
+renderer/js/**/*.mjs
+
 # electron-builder の中間成果物（配布用 Setup.exe はコミット可）
 dist/mac-arm64/
 dist/win-unpacked/

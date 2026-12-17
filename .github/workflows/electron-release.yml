@@ -27,9 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.15.1"
       - name: Install WebAssembly compiler
         run: sudo apt-get update && sudo apt-get install -y clang lld
       - run: npm run build:native
@@ -44,9 +44,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.15.1"
           cache: npm
 
       - name: Install dependencies
@@ -76,13 +76,13 @@ jobs:
           $process = Start-Process $oldSetup -ArgumentList '/S', "/D=$install" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw 'Old install failed' }
           $exe = Join-Path $install 'OpenMaita.exe'
-          node scripts/verify-installed-upgrade.cjs seed $exe $profile
+          node scripts/verify-installed-upgrade.cts seed $exe $profile
           if ($LASTEXITCODE -ne 0) { throw 'Old application fixture failed' }
           $version = (Get-Content package.json | ConvertFrom-Json).version
           $setup = Join-Path $PWD "dist/OpenMaita-Setup-$version.exe"
           $process = Start-Process $setup -ArgumentList '/S', "/D=$install" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw 'Upgrade install failed' }
-          node scripts/verify-installed-upgrade.cjs verify $exe $profile
+          node scripts/verify-installed-upgrade.cts verify $exe $profile
           if ($LASTEXITCODE -ne 0) { throw 'Upgraded application verification failed' }
 
   release:
@@ -108,9 +108,9 @@ jobs:
         run: git lfs pull
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.15.1"
           cache: npm
 
       - name: Resolve release version
@@ -123,7 +123,7 @@ jobs:
           if ('${{ github.event_name }}' -eq 'workflow_dispatch' -and '${{ inputs.force }}' -eq 'true') {
             $args += '--force'
           }
-          node scripts/resolve-release-version.cjs @args
+          node scripts/resolve-release-version.cts @args
           Write-Host "Release version: v${{ steps.version.outputs.version }}"
 
       - name: Commit version bump
@@ -192,7 +192,7 @@ jobs:
       - name: Build voice pack zip
         if: steps.check.outputs.skip != 'true'
         shell: pwsh
-        run: node scripts/build-voice-pack.cjs
+        run: node scripts/build-voice-pack.cts
 
       - name: Upload voice pack to GitHub Release
         if: steps.check.outputs.skip != 'true'
